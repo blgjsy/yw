@@ -1,0 +1,9 @@
+name = "yw"
+main = "src/index.js"
+compatibility_date = "2025-07-05"
+
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
