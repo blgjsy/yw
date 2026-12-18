@@ -49,6 +49,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   display:grid;place-items:center;background:rgba(8,13,16,.6);transition:.2s}
 .iconbtn:hover{border-color:var(--gold2);color:var(--gold2)}
 .top-tools{position:absolute;right:26px;top:22px;display:flex;gap:9px;z-index:40}
+/* 首页左上角作者/版本信息与 GitHub 链接 */
+.home-meta{position:absolute;left:26px;top:22px;display:flex;align-items:center;gap:10px;z-index:40;
+  font:400 14px/1 var(--serif);letter-spacing:1px;color:rgba(214,180,122,.75);text-shadow:0 2px 8px #000}
+.home-meta-text{white-space:nowrap}
+.gh-link{width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;
+  color:rgba(226,214,192,.75);background:rgba(8,13,16,.6);transition:.2s;text-decoration:none}
+.gh-link:hover{border-color:var(--gold2);color:var(--gold2)}
+.gh-link svg{display:block}
 
 /* ================= 首页 ================= */
 #scr-home .stage-bg{background-image:var(--img-title)}

@@ -1,10 +1,7 @@
 
 /* ============================================================
-   文言实词 · 江湖对决  —  数据层
-   题库 / 角色 / 关卡 / 剧情 / 速查表   （可直接替换）
-   字段：w 实词 | src 出处 | txt 课内例句 | q 设问
-        o 四选项 | a 正确答案下标 | h 提示词 | p 高考考点
-        c 类别 | g 所属关卡(1-5)
+   文言实词 · 江湖对决  —  数据层 / 逻辑层
+   题库数据见 questions.js，实词义项见 words.js；角色/关卡/剧情/速查表在本文件
    ============================================================ */
 
 /* ---------------- 四角色 ---------------- */
@@ -195,6 +192,19 @@ TEXTS.forEach(t=>{ TEXT_BY_SRC[t.src]=t; });
 const BOOK_BY_ID = {};
 BOOKS.forEach(b=>{ BOOK_BY_ID[b.id]=b; });
 
+/* ---------------- 题库 / 实词数据索引（来自 words.js / questions.js） ---------------- */
+const WORDS = {};
+const SENSES = {};
+WORD_BANK.words.forEach(w=>{
+  WORDS[w.id]=w;
+  w.senses.forEach(s=>{ SENSES[s.id]=s; });
+});
+const QUESTIONS = QUESTION_BANK.questions;
+const QUESTION_BY_ID = {};
+QUESTIONS.forEach(q=>{ QUESTION_BY_ID[q.id]=q; });
+const wordText = q => (WORDS[q.wordId] ? WORDS[q.wordId].word : '');
+const senseText = id => (SENSES[id] ? SENSES[id].text : '');
+
 /* ============================================================
    文言实词 · 江湖对决  —  逻辑层
    图片与场景由 build_sf.py 注入：IMG / SC
@@ -211,7 +221,7 @@ const rnd = n => Math.floor(Math.random() * n);
 function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]];} return b; }
 /* 高频优先排序：高考重点实词 + 高考五大考点（多义/活用/古今/通假）优先，其余随机 */
 function byKeyWeight(list){
-  const w=q=>(KEY_WORDS.has(q.w)?0:10)+(q.c==='综合'?2:0);
+  const w=q=>(KEY_WORDS.has(wordText(q))?0:10)+(q.category==='综合'?2:0);
   const buckets={};
   list.forEach(q=>{ const k=w(q)+(rnd(5)/10); (buckets[k]=buckets[k]||[]).push(q); });
   return Object.keys(buckets).sort((a,b)=>a-b).flatMap(k=>shuffle(buckets[k]));
@@ -219,12 +229,61 @@ function byKeyWeight(list){
 /* 取题：约 3/4 高考重点实词，1/4 留给通假/活用/古今等拓展考点，兼顾高频与全面 */
 function pickQuestions(pool,n){
   if(pool.length<=n) return shuffle(pool);
-  const key=pool.filter(q=>KEY_WORDS.has(q.w));
-  const other=pool.filter(q=>!KEY_WORDS.has(q.w));
+  const key=pool.filter(q=>KEY_WORDS.has(wordText(q)));
+  const other=pool.filter(q=>!KEY_WORDS.has(wordText(q)));
   const kOther=Math.min(other.length,Math.max(1,Math.round(n*0.25)));
   const kKey=Math.min(key.length,n-kOther);
   const out=byKeyWeight(key).slice(0,kKey).concat(byKeyWeight(other).slice(0,n-kKey));
   return shuffle(out);
+}
+/* ---------------- 动态选项生成（选项乱序 + 权重抽取） ---------------- */
+function buildQuestionInstance(q){
+  const w=WORDS[q.wordId], answer=SENSES[q.answerId];
+  if(!w||!answer) throw new Error('题目数据异常：'+q.id);
+  const seen=new Set([answer.text]);
+  const validPool=[], wrongPool=[];
+  w.senses.forEach(s=>{
+    if(s.id===answer.id||seen.has(s.text)) return;
+    seen.add(s.text);
+    (s.valid?validPool:wrongPool).push(s);
+  });
+  const picked=[];
+  /* 正确义项权重 0.7，错误干扰项权重 0.3；某池不足时自动从另一池补齐 */
+  while(picked.length<3 && (validPool.length||wrongPool.length)){
+    let fromValid;
+    if(!validPool.length) fromValid=false;
+    else if(!wrongPool.length) fromValid=true;
+    else fromValid=Math.random()<0.7;
+    const pool=fromValid?validPool:wrongPool;
+    picked.push(pool.splice(rnd(pool.length),1)[0]);
+  }
+  /* 极端适配：该词义项池不足 4 个时的兜底（当前数据不会触发） */
+  if(picked.length<3){
+    for(const w2 of Object.values(WORDS)){
+      if(w2.id===w.id) continue;
+      for(const s2 of w2.senses){
+        if(!s2.valid && !seen.has(s2.text) && picked.length<3){ seen.add(s2.text); picked.push(s2); }
+      }
+      if(picked.length>=3) break;
+    }
+  }
+  while(picked.length<3){ picked.push({id:'__pad'+picked.length,text:'（暂无义项）',valid:false}); }
+  const options=shuffle([answer,...picked]);
+  const answerIndex=options.findIndex(s=>s.id===answer.id);
+  return {
+    id:q.id, wordId:q.wordId, word:w.word,
+    src:q.src, book:q.book, stage:q.stage, category:q.category,
+    txt:q.txt, ask:q.ask, hint:q.hint, point:q.point,
+    answerId:q.answerId, answerText:answer.text,
+    options, answerIndex
+  };
+}
+function hlSentence(txt,term){
+  const parts=String(term||'').split(/[、\/,，]/).filter(Boolean);
+  if(!parts.length) return String(txt);
+  let out=String(txt);
+  for(const p of parts){ out=out.split(p).join('<b class="hl">'+p+'</b>'); }
+  return out;
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const heroObj = id => HEROES.find(h=>h.id===id);
@@ -261,7 +320,7 @@ function unlockStory(n){
 }
 
 /* ---------------- 做题记录（刷新后保留，点「清除记录」才归零） ---------------- */
-const REC_KEY='wxsc_rec_v1';
+const REC_KEY='wxsc_rec_v2';
 let REC={ total:0, right:0, wrong:{}, done:{}, stage:0, cleared:[] };
 function loadRec(){
   try{ const v=JSON.parse(localStorage.getItem(REC_KEY)||'null');
@@ -269,7 +328,7 @@ function loadRec(){
   }catch(e){}
 }
 function saveRec(){ try{ localStorage.setItem(REC_KEY,JSON.stringify(REC)); }catch(e){} }
-function qk(q){ return q.w+'|'+q.src+'|'+q.txt; }
+function qk(q){ return q.id; }
 function recordAnswer(q,ok,chosen){
   const k=qk(q);
   REC.done[k]=(REC.done[k]||0)+1;
@@ -278,7 +337,8 @@ function recordAnswer(q,ok,chosen){
   if(ok) REC.right++;
   else{
     const old=REC.wrong[k];
-    REC.wrong[k]={ q:q, chosen:chosen||'（超时未答）', n:old?old.n+1:1 };
+    REC.wrong[k]={ qid:q.id, word:q.word, src:q.src, txt:q.txt, correct:q.answerText,
+      chosen:chosen||'（超时未答）', n:old?old.n+1:1 };
   }
   saveRec(); refreshHome();
 }
@@ -414,7 +474,7 @@ $('btnReset').addEventListener('click',()=>{
 });
 
 /* ================= 篇目专练 · 自主选篇 ================= */
-function textQs(src){ return QB.filter(q=>q.src===src); }
+function textQs(src){ return QUESTIONS.filter(q=>q.src===src); }
 function textDone(src){ const all=textQs(src); return all.filter(q=>REC.done[qk(q)]).length; }
 function openTexts(){
   S.textMode='solo';
@@ -538,7 +598,7 @@ function startSolo(){ if(!S.p1)S.p1='green'; S.stage=Math.min(REC.stage||0,STAGE
 function startPk(){
   if(!S.p1)S.p1='green'; if(!S.p2)S.p2=otherHero(S.p1,0);
   S.mode='pk'; S.stage=0; S.retrain=false;
-  S.qList=pickQuestions(QB,20); S.qi2=0;
+  S.qList=pickQuestions(QUESTIONS,20).map(buildQuestionInstance); S.qi2=0;
   // 每局随机固定一处江湖胜景，整局不变
   const pkScene=PK_ACTS[Math.floor(Math.random()*PK_ACTS.length)];
   setupBattle(S.p1,S.p2,'擂台抢答 · '+pkScene.name,pkScene.scene,'同题竞答 · 先答对者先出招',20);
@@ -549,7 +609,7 @@ function buildTextPool(src,qn){
   const own=textQs(src);
   const fresh=byKeyWeight(own.filter(q=>!REC.done[qk(q)]));
   const seen=byKeyWeight(own.filter(q=>REC.done[qk(q)]));
-  return pickQuestions(fresh.concat(seen),Math.min(qn,own.length));
+  return pickQuestions(fresh.concat(seen),Math.min(qn,own.length)).map(buildQuestionInstance);
 }
 function startText(){
   if(!S.textSrc){ openTexts(); return; }
@@ -560,16 +620,16 @@ function startText(){
   const foe=S.textMode==='pk'?S.p2:otherHero(S.p1,0);
   const intro=S.textMode==='pk'
     ? '同一篇课文，两人同题竞答。字字归位，方见真章。'
-    : '本篇 '+textQs(src).length+' 题，逐字归位；若不足八题，从同册篇目补齐。';
+    : '本篇 '+textQs(src).length+' 题，逐字归位；只出本篇题目。';
   setupBattle(S.p1,foe,modeName+' · '+src,t.scene,intro,S.textMode==='pk'?20:20);
 }
 function setupStage(){
   const st=STAGES[S.stage];
   const foe=otherHero(S.p1,S.stage);
   S.mode='solo';
-  const pool=QB.filter(q=>q.g===S.stage+1);
+  const pool=QUESTIONS.filter(q=>q.stage===S.stage+1);
   const fresh=pool.filter(q=>!REC.done[qk(q)]), seen=pool.filter(q=>REC.done[qk(q)]);
-  S.qList=pickQuestions(fresh.concat(seen),st.qn);
+  S.qList=pickQuestions(fresh.concat(seen),st.qn).map(buildQuestionInstance);
   S.qi2=0;
   setupBattle(S.p1,foe,'第'+st.no+'关 · '+st.name,st.scene,st.intro,st.time);
 }
@@ -671,12 +731,11 @@ function nextQuestion(){
   S.q=S.qList[S.qi2++]; S.answered=false; S.hintUsed=false;
   S.pkLocked=[false,false]; S.total++;
   const q=S.q;
-  $('qTag').textContent=q.c; $('qSrc').textContent=q.src; $('qWord').textContent='实词「'+q.w+'」';
-  const sent=q.txt.replace(q.w,'<b class="hl">'+q.w+'</b>');
-  $('qSent').innerHTML=sent; $('qAsk').textContent=q.q+'（'+q.src+'）';
+  $('qTag').textContent=q.category; $('qSrc').textContent=q.src; $('qWord').textContent='实词「'+q.word+'」';
+  $('qSent').innerHTML=hlSentence(q.txt,q.word); $('qAsk').textContent=q.ask+'（'+q.src+'）';
   const gh=['.',':',':.','::'];
   const nq=S.qList[S.qi2];
-  const gtxt=gh[q.a]+(nq?'  '+gh[nq.a]:'');
+  const gtxt=gh[q.answerIndex]+(nq?'  '+gh[nq.answerIndex]:'');
   $('qAnsGhost').textContent=gtxt;
   $('qAnsGhostL').textContent=gtxt;
   $('hintBar').classList.remove('on'); $('hintBar').textContent='';
@@ -688,16 +747,16 @@ function renderOpts(){
   const q=S.q, box=$('qOpts');
   if(S.mode==='solo'){
     box.className='opts';
-    box.innerHTML=q.o.map((t,i)=>
-      '<button class="opt" data-i="'+i+'"><span class="k">'+'ABCD'[i]+'</span><span>'+t+'</span></button>').join('');
+    box.innerHTML=q.options.map((o,i)=>
+      '<button class="opt" data-i="'+i+'"><span class="k">'+'ABCD'[i]+'</span><span>'+o.text+'</span></button>').join('');
     $$('#qOpts .opt').forEach(b=>b.addEventListener('click',()=>answer(0,+b.dataset.i,b)));
   }else{
     box.className='opts pk';
     /* 双方选项统一用 ABCD 标注；按键仍为 P1 1-4 / P2 7-0，避免抢答冲突 */
     const col=(side,lab,hint)=>'<div class="ocol '+(side?'r':'')+'">'+
       '<div class="lab">'+lab+'</div>'+
-      q.o.map((t,i)=>'<button class="opt" data-s="'+side+'" data-i="'+i+'">'+
-        '<span class="k">'+'ABCD'[i]+'</span><span>'+t+'</span>'+
+      q.options.map((o,i)=>'<button class="opt" data-s="'+side+'" data-i="'+i+'">'+
+        '<span class="k">'+'ABCD'[i]+'</span><span>'+o.text+'</span>'+
         '<span class="keyhint">'+hint[i]+'</span></button>').join('')+'</div>';
     box.innerHTML=col(0,'P1 · '+heroObj(S.p1).name+'　按 1-4 对应 A-D',['1','2','3','4'])+
                   col(1,'P2 · '+heroObj(S.p2).name+'　按 7-0 对应 A-D',['7','8','9','0']);
@@ -741,7 +800,7 @@ function answer(side,i,btn){
   if(S.mode==='solo'&&S.answered)return;
   if(S.mode==='pk'&&S.answered)return;
   audioInit();
-  const q=S.q, ok=(i===q.a);
+  const q=S.q, ok=(i===q.answerIndex);
   if(ok){
     S.answered=true; stopTimer(); S.right++;
     recordAnswer(q,true,'');
@@ -757,15 +816,16 @@ function answer(side,i,btn){
     setTimeout(()=>attack(side,sup),260);
   }else{
     if(btn) btn.classList.add('no');
-    pushWrong(q.o[i],side);
-    recordAnswer(q,false,q.o[i]);
+    const chosenText=(q.options[i]&&q.options[i].text)||'';
+    pushWrong(chosenText,side);
+    recordAnswer(q,false,chosenText);
     setCombo(side,0); setQI(side,0);
     if(S.mode==='solo'){
       S.answered=true; stopTimer();
       $('qcard').classList.add('locked');
-      showAnswer(false,q.o[i],q);
+      showAnswer(false,chosenText,q);
       $$('#qOpts .opt').forEach(b=>b.classList.add('dim'));
-      const ans=$$('#qOpts .opt')[q.a]; if(ans){ans.classList.remove('dim');ans.classList.add('ok');}
+      const ans=$$('#qOpts .opt')[q.answerIndex]; if(ans){ans.classList.remove('dim');ans.classList.add('ok');}
       sfx('no');
       setTimeout(retaliate,300);
     }else{
@@ -785,13 +845,13 @@ function answer(side,i,btn){
     }
   }
 }
-function pushWrong(chosen,side){ S.wrongs.push({q:S.q,chosen:chosen,side:side}); }
+function pushWrong(chosen,side){ S.wrongs.push({qid:S.q.id,chosen:chosen,side:side}); }
 function showAnswer(ok,chosen,q){
   $('hintBar').classList.remove('on');
   const el=$('answerNote'); el.className='answer-note'+(ok?'':' bad');
   const qq=q||S.q;
-  el.innerHTML=(ok?'<b>答对了！</b> ':'<b>未中</b>（正确答案：'+qq.o[qq.a]+'） ')+
-    '<span style="color:rgba(226,214,192,.86)">'+qq.p+'</span>';
+  el.innerHTML=(ok?'<b>答对了！</b> ':'<b>未中</b>（正确答案：'+qq.answerText+'） ')+
+    '<span style="color:rgba(226,214,192,.86)">'+qq.point+'</span>';
 }
 function showCombo(n){
   const c=$('comboTxt'); c.textContent=n+' 连 击！'; c.classList.remove('on');
@@ -953,8 +1013,8 @@ function showResult(){
        :(S.retrain?'错题重练结束，可返回继续闯关。':'胜负乃兵家常事，字义再读一遍即可。'));
   const allW=Object.values(REC.wrong);
   $('resWrong').innerHTML='<h4>错题本 · 累计 '+allW.length+' 题'+(allW.length>12?'（显示最近 12 题）':'')+'</h4>'+
-    (allW.length?allW.slice(-12).map(w=>'<div class="wrong-item">「<b>'+w.q.w+'</b>」'+w.q.src+'　'+
-      w.q.txt+'　→ 正解 <i>'+w.q.o[w.q.a]+'</i>（你选：'+w.chosen+'）×'+w.n+'</div>').join('')
+    (allW.length?allW.slice(-12).map(w=>'<div class="wrong-item">「<b>'+w.word+'</b>」'+w.src+'　'+
+      w.txt+'　→ 正解 <i>'+w.correct+'</i>（你选：'+w.chosen+'）×'+w.n+'</div>').join('')
      :'<div class="wrong-item">暂无错题，保持住。</div>');
   const btns=[];
   if(S.fromText){
@@ -983,8 +1043,9 @@ function resultAct(a){
   if(a==='again'){ if(S.fromText)startText(); else startPk(); return; }
   if(a==='retrain'){
     S.retrain=true;
-    const pool=Object.values(REC.wrong).map(w=>w.q);
-    S.qList=shuffle(pool.length?pool:S.wrongs.map(w=>w.q)); S.qi2=0;
+    let pool=Object.values(REC.wrong).map(w=>QUESTION_BY_ID[w.qid]).filter(Boolean);
+    if(!pool.length) pool=[...new Set(S.wrongs.map(w=>QUESTION_BY_ID[w.qid]).filter(Boolean))];
+    S.qList=shuffle(pool).map(buildQuestionInstance); S.qi2=0;
     const foe=otherHero(S.p1,S.stage);
     setupBattle(S.p1,foe,'错题重练','sc_study','把错的字再认一遍，招式才稳。',S.answerTime||20);
     return;
@@ -1039,8 +1100,8 @@ $('spNext').addEventListener('click',()=>{});
 /* ================= 实词总表 ================= */
 let glFilter='全部', glKey='';
 function glossItems(){
-  const a=QB.map(q=>({w:q.w,m:q.o[q.a],src:q.src,t:q.txt,c:q.c,
-    extra:'提示：'+q.h+'　考点：'+q.p}));
+  const a=QUESTIONS.map(q=>({w:wordText(q),m:senseText(q.answerId),src:q.src,t:q.txt,c:q.category,
+    extra:'提示：'+q.hint+'　考点：'+q.point}));
   const b=EXTRA_WORDS.map(x=>({w:x.w,m:x.m,src:x.src,t:x.t,c:'速查补充',extra:''}));
   return a.concat(b);
 }
@@ -1066,19 +1127,19 @@ function renderGloss(){
     '<div class="gt">'+x.t+'</div><span class="gs">'+x.src+'</span>'+
     (x.extra?'<div class="gt" style="margin-top:8px;color:rgba(214,180,122,.72)">'+x.extra+'</div>':'')+
     '</div>').join('');
-  $('glCount').textContent='共 '+items.length+' 条 · 题库 '+QB.length+' 题 · 含提示词与高考考点';
+  $('glCount').textContent='共 '+items.length+' 条 · 题库 '+QUESTIONS.length+' 题 · 含提示词与高考考点';
 }
 $('glSearch').addEventListener('input',e=>{ glKey=e.target.value.trim(); renderGloss(); });
 $('glBack').addEventListener('click',()=>goHome());
 $('btnExport').addEventListener('click',()=>{
   let t='高中文言文实词总复习 · 江湖对决 题库与提示词\n'+
-        '共 '+QB.length+' 题 ｜ 速查词条 '+EXTRA_WORDS.length+' 条\n'+
+        '共 '+QUESTIONS.length+' 题 ｜ 速查词条 '+EXTRA_WORDS.length+' 条\n'+
         '========================================\n\n';
-  QB.forEach((q,i)=>{
-    t+='【'+(i+1)+'】'+q.w+'　（'+q.c+' · '+q.src+'）\n';
-    t+='例句：'+q.txt+'\n设问：'+q.q+'\n';
-    q.o.forEach((o,j)=>t+='　'+'ABCD'[j]+'. '+o+(j===q.a?'　★ 正确答案':'')+'\n');
-    t+='提示词：'+q.h+'\n高考考点：'+q.p+'\n\n';
+  QUESTIONS.forEach((q,i)=>{
+    t+='【'+(i+1)+'】'+wordText(q)+'　（'+q.category+' · '+q.src+'）\n';
+    t+='例句：'+q.txt+'\n设问：'+q.ask+'\n';
+    t+='正确答案：'+senseText(q.answerId)+'（'+q.answerId+'）\n';
+    t+='提示词：'+q.hint+'\n高考考点：'+q.point+'\n\n';
   });
   t+='\n========================================\n实词速查补充\n';
   EXTRA_WORDS.forEach(x=>{ t+=x.w+'　'+x.m+'　'+x.src+'「'+x.t+'」\n'; });
@@ -1093,7 +1154,7 @@ $('btnExport').addEventListener('click',()=>{
 $('btnHint').addEventListener('click',()=>{
   if(!S.q||S.hintUsed)return;
   S.hintUsed=true;
-  $('hintBar').innerHTML='<b>提示词</b>　'+S.q.h;
+  $('hintBar').innerHTML='<b>提示词</b>　'+S.q.hint;
   $('hintBar').classList.add('on'); sfx('page');
 });
 $('btnTimer').addEventListener('click',()=>{
