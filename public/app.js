@@ -186,6 +186,54 @@ const TEXTS = [
   {src:'《梦游天姥吟留别》',  book:'ext', scene:'sc_snow',   tag:'奇游仙梦'},
   {src:'《短歌行》',          book:'ext', scene:'sc_court',  tag:'求贤若渴'},
   {src:'《得道多助，失道寡助》',book:'ext', scene:'sc_study',  tag:'仁政经典'},
+  {src:'《茅屋为秋风所破歌》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《扁鹊见蔡桓公》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《捕蛇者说》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《寡人之于国也》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《邹忌讽齐王纳谏》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《核舟记》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《愚公移山》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《孙子兵法》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《木兰诗》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《陈涉世家》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《韩非子》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《西门豹治邺》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《游褒禅山记》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《两小儿辩日》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《荆轲刺秦王》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《岳阳楼记》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《春望》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《信陵君窃符救赵》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《观沧海》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《泊秦淮》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《张衡传》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《冯婉贞》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《口技》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《送东阳马生序》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《狼》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《醉翁亭记》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《雨霖铃》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《触龙说赵太后》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《卖炭翁》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《世说新语》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《与朱元思书》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《为学》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《闻官军收河南河北》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《论语》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《吕氏春秋》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《石壕吏》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《三峡》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《鱼我所欲也》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《报任安书》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《隆中对》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《小石潭记》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《记王忠肃公翱事》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《察今》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《成语》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《勾践灭吴》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《童区寄传》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《论积贮疏》', book:'ext', scene:'sc_study', tag:'实词例证'},
+  {src:'《晏子使楚》', book:'ext', scene:'sc_study', tag:'实词例证'},
 ];
 const TEXT_BY_SRC = {};
 TEXTS.forEach(t=>{ TEXT_BY_SRC[t.src]=t; });
@@ -237,14 +285,28 @@ function pickQuestions(pool,n){
   return shuffle(out);
 }
 /* ---------------- 动态选项生成（选项乱序 + 权重抽取） ---------------- */
+function normMeaning(s){
+  return String(s).replace(/[“”"「」『』《》\s]/g,'').replace(/[，,；;、]/g,'、');
+}
+function meaningsOverlap(a,b){
+  const na=normMeaning(a), nb=normMeaning(b);
+  if(!na||!nb) return false;
+  if(na===nb) return true;
+  const pa=na.split('、').filter(x=>x.length>=2);
+  const pb=nb.split('、').filter(x=>x.length>=2);
+  for(const p of pa){ if(nb.includes(p)) return true; }
+  for(const p of pb){ if(na.includes(p)) return true; }
+  return false;
+}
 function buildQuestionInstance(q){
   const w=WORDS[q.wordId], answer=SENSES[q.answerId];
   if(!w||!answer) throw new Error('题目数据异常：'+q.id);
-  const seen=new Set([answer.text]);
+  const seen=new Set([normMeaning(answer.text)]);
   const validPool=[], wrongPool=[];
   w.senses.forEach(s=>{
-    if(s.id===answer.id||seen.has(s.text)) return;
-    seen.add(s.text);
+    const nm=normMeaning(s.text);
+    if(s.id===answer.id||seen.has(nm)||meaningsOverlap(answer.text,s.text)) return;
+    seen.add(nm);
     (s.valid?validPool:wrongPool).push(s);
   });
   const picked=[];
@@ -297,8 +359,11 @@ const S = {
   time:0, timerOn:true, timerId:null, wrongs:[], right:0, total:0,
   startAt:0, ended:false, running:false, pkLocked:[false,false],
   unlocked:[0], retrain:false, pendingResult:null,
-  textSrc:null, textBook:'bx1', textMode:'solo', textPool:null
+  textSrc:null, textBook:'bx1', textMode:'solo', textPool:null,
+  autoNext:true, countdown:0, nextTickId:null, lastAnalysis:null, modalOpen:false
 };
+const NEXT_DELAY_SEC=1;
+const AUTO_KEY='wxsc_autonext_v1';
 const QI_STEP = 100/3;          // 每连对一题积 1/3，连对三题放出武器大招
 const HERO_BY_SIDE = () => [S.p1, S.p2];
 const DMG_WRONG = 30;           // 答错反击伤害：以 8 题 240 血为基准，错满一局即可 KO
@@ -455,10 +520,14 @@ function fs(){ if(!document.fullscreenElement){ document.documentElement.request
 
 /* ================= 首页 ================= */
 function goHome(){
-  stopTimer(); stopBgm(); startBgm('title');
-  S.running=false; S.ended=false;
+  stopTimer(); clearNextCountdown(); stopBgm(); startBgm('title');
+  S.running=false; S.ended=false; S.modalOpen=false;
+  const pop=$('analysisPop'); if(pop) pop.classList.remove('on');
   show('scr-home'); refreshHome();
 }
+$('btnAbout').addEventListener('click',()=>{ audioInit(); $('aboutPop').classList.add('on'); sfx('page'); });
+$('aboutClose').addEventListener('click',()=>{ $('aboutPop').classList.remove('on'); sfx('page'); });
+$('aboutPop').addEventListener('click',e=>{ if(e.target===e.currentTarget) $('aboutPop').classList.remove('on'); });
 $('modeSolo').addEventListener('click',()=>{ audioInit(); sfx('select'); openSelect('solo'); });
 $('modePk').addEventListener('click',()=>{ audioInit(); sfx('select'); openSelect('pk'); });
 $('modeText').addEventListener('click',()=>{ audioInit(); sfx('select'); openTexts(); });
@@ -642,6 +711,11 @@ function setupBattle(idL,idR,title,scene,intro,time){
   S.wrongs=[]; S.right=0; S.total=0; S.ended=false; S.byKo=false; S.running=true;
   S.answerTime=time; S.battleTitle=title; S.battleScene=scene; S.battleIntro=intro;
   S.startAt=Date.now(); S.pkLocked=[false,false];
+  S.lastAnalysis=null; S.modalOpen=false; S.countdown=0;
+  clearNextCountdown();
+  $('analysisPop').classList.remove('on');
+  $('btnPrevAnalysis').disabled=true;
+  $('btnNext').style.display='none';
   showVs(idL,idR,title,intro);
 }
 function showVs(idL,idR,title,intro){
@@ -728,6 +802,9 @@ const PK_ACTS=[
 function nextQuestion(){
   if(!S.running||S.ended)return;
   if(S.qi2>=S.qList.length){ judge(); return; }
+  clearNextCountdown();
+  S.countdown=0;
+  $('btnNext').style.display='none';
   S.q=S.qList[S.qi2++]; S.answered=false; S.hintUsed=false;
   S.pkLocked=[false,false]; S.total++;
   const q=S.q;
@@ -764,7 +841,9 @@ function renderOpts(){
   }
 }
 function startTimer(){
-  stopTimer();
+  stopTimer(); clearNextCountdown();
+  $('qTimer').classList.remove('next');
+  $('timerBig').classList.remove('next');
   const t=S.answerTime||20;
   S.time=t; $('timerBig').textContent=t; $('timerBig').classList.remove('danger');
   $('qTimerTxt').textContent=t+'s'; $('qTimerBar').style.width='100%';
@@ -779,6 +858,78 @@ function startTimer(){
   },1000);
 }
 function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null;} }
+/* ---------------- 答后倒计时 / 自动下一题 / 上一题解析 ---------------- */
+function clearNextCountdown(){
+  if(S.nextTickId){ clearInterval(S.nextTickId); S.nextTickId=null; }
+}
+function updateNextCountdownUI(){
+  const n=Math.max(0,S.countdown);
+  $('timerBig').textContent=n;
+  $('timerBig').classList.toggle('danger',n<=2&&n>0);
+  $('qTimerTxt').textContent='下一题 '+n+'s';
+  $('qTimerBar').style.width=(n/NEXT_DELAY_SEC*100)+'%';
+}
+function startNextCountdown(){
+  clearNextCountdown(); stopTimer();
+  $('qTimer').classList.remove('off');
+  $('qTimer').classList.add('next');
+  $('timerBig').classList.add('next');
+  $('timerBig').classList.remove('danger');
+  const nb=$('btnNext'); if(nb) nb.style.display='inline-block';
+  if(!S.autoNext){
+    S.countdown=0;
+    $('timerBig').textContent='—';
+    $('qTimerTxt').textContent='等待下一题';
+    $('qTimerBar').style.width='0%';
+    return;
+  }
+  S.countdown=NEXT_DELAY_SEC;
+  updateNextCountdownUI();
+  S.nextTickId=setInterval(()=>{
+    if(S.modalOpen) return;
+    S.countdown--;
+    updateNextCountdownUI();
+    if(S.countdown<=0){
+      clearNextCountdown();
+      if(S.running&&!S.ended) nextQuestion();
+    }
+  },1000);
+}
+function captureAnalysis(q,ok,chosen){
+  const w=WORDS[q.wordId];
+  S.lastAnalysis={
+    word:q.word, src:q.src, category:q.category, txt:q.txt, ask:q.ask,
+    ok:!!ok, chosen:chosen||'', answerText:q.answerText,
+    point:q.point, hint:q.hint,
+    meanings:(w?w.senses.filter(s=>s.valid).map(s=>s.text):[])
+  };
+  const b=$('btnPrevAnalysis'); if(b) b.disabled=false;
+}
+function openAnalysis(){
+  const an=S.lastAnalysis;
+  if(!an){ toast('暂无可查看的上一题解析'); return; }
+  S.modalOpen=true;
+  $('apTitle').textContent='实词「'+an.word+'」 · '+an.src+' · '+an.category;
+  let h='';
+  h+='<div class="ap-sec"><div class="ap-label">例 句</div><div class="ap-sent">'+hlSentence(an.txt,an.word)+'</div><div class="ap-ask">'+an.ask+'（'+an.src+'）</div></div>';
+  h+='<div class="ap-sec"><div class="ap-label">答 案</div><div class="ap-ans-row">';
+  if(an.ok) h+='<span class="ap-ok">✓ 回答正确</span>';
+  else if(an.chosen && an.chosen!=='双方均答错') h+='<span class="ap-bad">你的选择：'+an.chosen+'</span>';
+  else if(an.chosen==='双方均答错') h+='<span class="ap-bad">双方均答错</span>';
+  h+='<span class="ap-ok">正确答案：'+an.answerText+'</span></div></div>';
+  if(an.point) h+='<div class="ap-sec"><div class="ap-label">解 析</div><div class="ap-expl">'+an.point+'</div></div>';
+  if(an.hint) h+='<div class="ap-sec"><div class="ap-label">提 示</div><div class="ap-expl">'+an.hint+'</div></div>';
+  h+='<div class="ap-sec"><div class="ap-label">该字全部正确意思</div><div class="ap-meanings">'+
+     (an.meanings.length?an.meanings.map(t=>'<span class="ap-meaning">'+t+'</span>').join(''):'<span class="ap-meaning">暂无</span>')+'</div></div>';
+  $('apBody').innerHTML=h;
+  $('analysisPop').classList.add('on');
+  sfx('page');
+}
+function closeAnalysis(){
+  $('analysisPop').classList.remove('on');
+  S.modalOpen=false;
+  sfx('page');
+}
 function timeUp(){
   if(S.answered)return; stopTimer(); S.answered=true;
   $('qcard').classList.add('locked');
@@ -786,10 +937,13 @@ function timeUp(){
     showAnswer(false,'超时未答'); pushWrong('（超时未答）',0);
     recordAnswer(S.q,false,'（超时未答）');
     setCombo(0,0); setQI(0,0);
+    captureAnalysis(S.q,false,'超时未答');
+    startNextCountdown();
     retaliate();
   }else{
     showAnswer(false,'双方均未作答');
-    setTimeout(nextQuestion,1900);
+    captureAnalysis(S.q,false,'超时未答');
+    startNextCountdown();
   }
 }
 
@@ -809,6 +963,8 @@ function answer(side,i,btn){
     setCombo(side,S.combo[side]+1); S.maxCombo=Math.max(S.maxCombo,S.combo[side]);
     if(S.combo[side]>=2) showCombo(S.combo[side]);
     showAnswer(true,null,q);
+    captureAnalysis(q,true,'');
+    startNextCountdown();
     const sup=S.combo[side]>=3;              // 连续答对三题 → 武器大招
     setQI(side, sup?0:S.combo[side]*QI_STEP);
     if(sup){ S.ults=(S.ults||0)+1; showUltReady(side); }
@@ -824,6 +980,8 @@ function answer(side,i,btn){
       S.answered=true; stopTimer();
       $('qcard').classList.add('locked');
       showAnswer(false,chosenText,q);
+      captureAnalysis(q,false,chosenText);
+      startNextCountdown();
       $$('#qOpts .opt').forEach(b=>b.classList.add('dim'));
       const ans=$$('#qOpts .opt')[q.answerIndex]; if(ans){ans.classList.remove('dim');ans.classList.add('ok');}
       sfx('no');
@@ -840,7 +998,8 @@ function answer(side,i,btn){
       if(S.pkLocked[0]&&S.pkLocked[1]){
         S.answered=true; stopTimer(); $('qcard').classList.add('locked');
         showAnswer(false,'双方均答错',q);
-        setTimeout(nextQuestion,2000);
+        captureAnalysis(q,false,'双方均答错');
+        startNextCountdown();
       }
     }
   }
@@ -894,7 +1053,6 @@ function attack(side,sup,override){
     const vf=$('fight'+(other===0?'L':'R'));
     vf.className='fighter '+(other===0?'l':'r')+' idle';
   },900);
-  setTimeout(()=>{ if(!S.ended)nextQuestion(); }, isSuper?2600:1550);
 }
 function showUltReady(side){
   const c=$('comboTxt'); c.textContent=(side===0&&S.mode==='pk'?'P1 ':(side===1?'P2 ':''))+'三 连 中 · 大 招 释 放 ！';
@@ -947,7 +1105,7 @@ function retaliate(){
 }
 function ko(loser){
   if(S.ended)return;
-  S.ended=true; stopTimer(); S.byKo=true;
+  S.ended=true; stopTimer(); clearNextCountdown(); S.byKo=true;
   /* KO 瞬间：白光冲击 + 舞台震动 + K.O. 大字 + 败者倒地 */
   const fw=$('flashWhite'); fw.style.background='#fff';
   fw.classList.remove('go','ult'); void fw.offsetWidth; fw.classList.add('go');
@@ -961,7 +1119,7 @@ function ko(loser){
 }
 function judge(){
   if(S.ended)return;
-  S.ended=true; stopTimer();
+  S.ended=true; stopTimer(); clearNextCountdown();
   const win=S.hp[0]>=S.hp[1];
   toast('题已答尽 · 按剩余气血判定：'+(win?(S.mode==='pk'?'玩家一':'你')+' 胜':'对手 胜'));
   sfx(win?'win':'lose');
@@ -970,6 +1128,7 @@ function judge(){
 
 /* ---------------- 结算 ---------------- */
 function finish(win){
+  stopTimer(); clearNextCountdown();
   S.running=false; stopBgm(); startBgm('title');
   const acc=S.total?Math.round(S.right/S.total*100):0;
   const sec=Math.round((Date.now()-S.startAt)/1000);
@@ -992,9 +1151,11 @@ function showStoryPop(n,cb){
 }
 function showResult(){
   const {win,acc,sec}=S.pendingResult;
+  /* PK 模式必定有一位玩家获胜；win 仅表示玩家一是否获胜，结算大图/音效应始终显示胜利 */
+  const bannerWin=S.mode==='pk'?true:win;
   show('scr-result');
-  $('resTitle').innerHTML='<img src="'+(win?AU.res_win:AU.res_lose)+'" alt="'+(win?'胜利':'败北')+'">';
-  $('resTitle').className='res-title'+(win?'':' lose');
+  $('resTitle').innerHTML='<img src="'+(bannerWin?AU.res_win:AU.res_lose)+'" alt="'+(bannerWin?'胜利':'败北')+'">';
+  $('resTitle').className='res-title'+(bannerWin?'':' lose');
   void $('resTitle').offsetWidth;
   $('resSub').textContent=S.fromText
     ? (S.mode==='pk'
@@ -1029,7 +1190,7 @@ function showResult(){
   btns.push(['story','查看剧情'],['home','返回首页']);
   $('resBtns').innerHTML=btns.map(b=>'<button class="btn '+(b[0]==='next'?'primary':'')+'" data-act="'+b[0]+'">'+b[1]+'</button>').join('');
   $$('#resBtns .btn').forEach(b=>b.addEventListener('click',()=>resultAct(b.dataset.act)));
-  sfx(win?'win':'lose');
+  sfx(bannerWin?'win':'lose');
 }
 function stat(v,l){ return '<div class="rstat"><b>'+v+'</b><span>'+l+'</span></div>'; }
 function fmtT(s){ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
@@ -1151,6 +1312,28 @@ $('btnExport').addEventListener('click',()=>{
 });
 
 /* ================= 战斗页按钮 ================= */
+$('btnPrevAnalysis').addEventListener('click',()=>{ audioInit(); openAnalysis(); });
+$('btnNext').addEventListener('click',()=>{
+  if(!S.running||S.ended||!S.answered)return;
+  clearNextCountdown(); sfx('page'); nextQuestion();
+});
+$('chkAutoNext').addEventListener('change',e=>{
+  S.autoNext=!!e.target.checked;
+  try{ localStorage.setItem(AUTO_KEY, S.autoNext?'1':'0'); }catch(_){}
+  toast(S.autoNext?'已开启自动下一题':'已关闭自动下一题');
+  if(S.running&&S.answered&&!S.ended&&!S.modalOpen){
+    if(S.autoNext) startNextCountdown();
+    else{
+      clearNextCountdown();
+      S.countdown=0;
+      $('timerBig').textContent='—'; $('timerBig').classList.remove('danger');
+      $('qTimerTxt').textContent='等待下一题';
+      $('qTimerBar').style.width='0%';
+    }
+  }
+});
+$('apClose').addEventListener('click',closeAnalysis);
+$('analysisPop').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeAnalysis(); });
 $('btnHint').addEventListener('click',()=>{
   if(!S.q||S.hintUsed)return;
   S.hintUsed=true;
@@ -1168,6 +1351,8 @@ $$('[id^=btnFs]').forEach(b=>b.addEventListener('click',fs));
 
 /* ================= 键盘 ================= */
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('aboutPop').classList.contains('on')){ $('aboutPop').classList.remove('on'); return; }
+  if(S.modalOpen){ if(e.key==='Escape') closeAnalysis(); return; }
   if(S.cur==='scr-vs'&&S.vsTimer&&e.key!=='Escape'&&e.key!=='F11'){ skipVs(); return; }
   if(e.key==='Escape'){ if(S.cur==='scr-battle'){stopTimer();goHome();} else if(S.cur!=='scr-home')goHome(); return; }
   if(e.key==='m'||e.key==='M'){ audioInit();toggleMute(); return; }
@@ -1189,5 +1374,7 @@ function bgmRetry(){ if(!curBgm||muted)return; const a=BGM_AU[curBgm];
 addEventListener('pointerdown',bgmRetry,true); addEventListener('keydown',bgmRetry,true);
 
 /* ================= 启动 ================= */
+try{ if(localStorage.getItem(AUTO_KEY)==='0') S.autoNext=false; }catch(_){}
 loadProgress(); loadRec(); fit(); refreshHome(); show('scr-home');
+if($('chkAutoNext')) $('chkAutoNext').checked=!!S.autoNext;
 

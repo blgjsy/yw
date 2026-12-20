@@ -41,6 +41,11 @@ var WORD_BANK = {
           "id": "w0001.a5",
           "text": "爱惜",
           "valid": false
+        },
+        {
+          "id": "w0001.a6",
+          "text": "喜爱，爱护",
+          "valid": true
         }
       ]
     },
@@ -61,7 +66,7 @@ var WORD_BANK = {
         {
           "id": "w0002.a3",
           "text": "军队",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0002.a4",
@@ -133,6 +138,16 @@ var WORD_BANK = {
           "id": "w0003.a11",
           "text": "考察推举",
           "valid": false
+        },
+        {
+          "id": "w0003.a12",
+          "text": "细看，观察",
+          "valid": true
+        },
+        {
+          "id": "w0003.a13",
+          "text": "考察，明察",
+          "valid": true
         }
       ]
     },
@@ -169,6 +184,11 @@ var WORD_BANK = {
           "id": "w0004.a6",
           "text": "推辞",
           "valid": false
+        },
+        {
+          "id": "w0004.a7",
+          "text": "言辞，文辞",
+          "valid": true
         }
       ]
     },
@@ -189,7 +209,7 @@ var WORD_BANK = {
         {
           "id": "w0005.a3",
           "text": "道路",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0005.a4",
@@ -205,6 +225,11 @@ var WORD_BANK = {
           "id": "w0005.a6",
           "text": "道德",
           "valid": false
+        },
+        {
+          "id": "w0005.a7",
+          "text": "说，讲",
+          "valid": true
         }
       ]
     },
@@ -251,6 +276,16 @@ var WORD_BANK = {
           "id": "w0006.a8",
           "text": "法度",
           "valid": false
+        },
+        {
+          "id": "w0006.a9",
+          "text": "量长短",
+          "valid": true
+        },
+        {
+          "id": "w0006.a10",
+          "text": "制度，法度",
+          "valid": true
         }
       ]
     },
@@ -287,6 +322,16 @@ var WORD_BANK = {
           "id": "w0007.a6",
           "text": "失败",
           "valid": false
+        },
+        {
+          "id": "w0007.a7",
+          "text": "背，承担",
+          "valid": true
+        },
+        {
+          "id": "w0007.a8",
+          "text": "违背，辜负",
+          "valid": true
         }
       ]
     },
@@ -333,6 +378,16 @@ var WORD_BANK = {
           "id": "w0008.a8",
           "text": "所以",
           "valid": false
+        },
+        {
+          "id": "w0008.a9",
+          "text": "缘故，原因",
+          "valid": true
+        },
+        {
+          "id": "w0008.a10",
+          "text": "所以，因此",
+          "valid": true
         }
       ]
     },
@@ -368,7 +423,7 @@ var WORD_BANK = {
         {
           "id": "w0009.a6",
           "text": "拜访",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0009.a7",
@@ -410,6 +465,16 @@ var WORD_BANK = {
           "id": "w0010.a6",
           "text": "超过",
           "valid": false
+        },
+        {
+          "id": "w0010.a7",
+          "text": "拜访，经过",
+          "valid": true
+        },
+        {
+          "id": "w0010.a8",
+          "text": "过错，过失",
+          "valid": true
         }
       ]
     },
@@ -446,6 +511,16 @@ var WORD_BANK = {
           "id": "w0011.a6",
           "text": "强",
           "valid": false
+        },
+        {
+          "id": "w0011.a7",
+          "text": "病，疾病",
+          "valid": true
+        },
+        {
+          "id": "w0011.a8",
+          "text": "快，急速",
+          "valid": true
         }
       ]
     },
@@ -502,6 +577,11 @@ var WORD_BANK = {
           "id": "w0012.a10",
           "text": "就是",
           "valid": false
+        },
+        {
+          "id": "w0012.a11",
+          "text": "赴任，就职",
+          "valid": true
         }
       ]
     },
@@ -533,6 +613,16 @@ var WORD_BANK = {
           "id": "w0013.a5",
           "text": "推举",
           "valid": false
+        },
+        {
+          "id": "w0013.a6",
+          "text": "举起，抬起",
+          "valid": true
+        },
+        {
+          "id": "w0013.a7",
+          "text": "推举，选拔",
+          "valid": true
         }
       ]
     },
@@ -553,7 +643,7 @@ var WORD_BANK = {
         {
           "id": "w0014.a3",
           "text": "极、非常",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0014.a4",
@@ -574,6 +664,11 @@ var WORD_BANK = {
           "id": "w0014.a7",
           "text": "极",
           "valid": false
+        },
+        {
+          "id": "w0014.a8",
+          "text": "断绝，杜绝",
+          "valid": true
         }
       ]
     },
@@ -635,6 +730,11 @@ var WORD_BANK = {
           "id": "w0015.a11",
           "text": "信件",
           "valid": false
+        },
+        {
+          "id": "w0015.a12",
+          "text": "诚信，信用",
+          "valid": true
         }
       ]
     },
@@ -661,6 +761,11 @@ var WORD_BANK = {
           "id": "w0016.a4",
           "text": "推辞",
           "valid": false
+        },
+        {
+          "id": "w0016.a5",
+          "text": "推辞，辞别",
+          "valid": true
         }
       ]
     },
@@ -707,6 +812,16 @@ var WORD_BANK = {
           "id": "w0017.a8",
           "text": "发动",
           "valid": false
+        },
+        {
+          "id": "w0017.a9",
+          "text": "兴起，发动",
+          "valid": true
+        },
+        {
+          "id": "w0017.a10",
+          "text": "使……兴盛",
+          "valid": true
         }
       ]
     },
@@ -748,6 +863,16 @@ var WORD_BANK = {
           "id": "w0018.a7",
           "text": "情趣",
           "valid": false
+        },
+        {
+          "id": "w0018.a8",
+          "text": "招致，招引",
+          "valid": true
+        },
+        {
+          "id": "w0018.a9",
+          "text": "情趣，情致",
+          "valid": true
         }
       ]
     },
@@ -794,6 +919,16 @@ var WORD_BANK = {
           "id": "w0019.a8",
           "text": "修理",
           "valid": false
+        },
+        {
+          "id": "w0019.a9",
+          "text": "修建，修造",
+          "valid": true
+        },
+        {
+          "id": "w0019.a10",
+          "text": "长，高",
+          "valid": true
         }
       ]
     },
@@ -814,12 +949,17 @@ var WORD_BANK = {
         {
           "id": "w0020.a3",
           "text": "偏爱",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0020.a4",
           "text": "私下",
           "valid": false
+        },
+        {
+          "id": "w0020.a5",
+          "text": "私下，暗地里",
+          "valid": true
         }
       ]
     },
@@ -877,6 +1017,16 @@ var WORD_BANK = {
           "id": "w0022.a5",
           "text": "像",
           "valid": false
+        },
+        {
+          "id": "w0022.a6",
+          "text": "你，你们",
+          "valid": true
+        },
+        {
+          "id": "w0022.a7",
+          "text": "如果，假如",
+          "valid": true
         }
       ]
     },
@@ -903,6 +1053,11 @@ var WORD_BANK = {
           "id": "w0023.a4",
           "text": "竟然",
           "valid": false
+        },
+        {
+          "id": "w0023.a5",
+          "text": "竟然，连……都",
+          "valid": true
         }
       ]
     },
@@ -954,6 +1109,16 @@ var WORD_BANK = {
           "id": "w0024.a9",
           "text": "趁着",
           "valid": false
+        },
+        {
+          "id": "w0024.a10",
+          "text": "趁着，凭借",
+          "valid": true
+        },
+        {
+          "id": "w0024.a11",
+          "text": "一车四马，量词",
+          "valid": true
         }
       ]
     },
@@ -980,6 +1145,16 @@ var WORD_BANK = {
           "id": "w0025.a4",
           "text": "得到",
           "valid": false
+        },
+        {
+          "id": "w0025.a5",
+          "text": "得到，获得",
+          "valid": true
+        },
+        {
+          "id": "w0025.a6",
+          "text": "能够，可以",
+          "valid": true
         }
       ]
     },
@@ -1011,6 +1186,11 @@ var WORD_BANK = {
           "id": "w0026.a5",
           "text": "责难",
           "valid": false
+        },
+        {
+          "id": "w0026.a6",
+          "text": "错误，不对",
+          "valid": true
         }
       ]
     },
@@ -1031,12 +1211,17 @@ var WORD_BANK = {
         {
           "id": "w0027.a3",
           "text": "恢复",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0027.a4",
           "text": "再次",
           "valid": false
+        },
+        {
+          "id": "w0027.a5",
+          "text": "又，再",
+          "valid": true
         }
       ]
     },
@@ -1138,7 +1323,12 @@ var WORD_BANK = {
         {
           "id": "w0029.a6",
           "text": "国家",
-          "valid": false
+          "valid": true
+        },
+        {
+          "id": "w0029.a7",
+          "text": "国都，都城",
+          "valid": true
         }
       ]
     },
@@ -1154,7 +1344,7 @@ var WORD_BANK = {
         {
           "id": "w0030.a2",
           "text": "多么",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0030.a3",
@@ -1206,6 +1396,11 @@ var WORD_BANK = {
           "id": "w0031.a7",
           "text": "胡须",
           "valid": false
+        },
+        {
+          "id": "w0031.a8",
+          "text": "古代北方民族",
+          "valid": true
         }
       ]
     },
@@ -1232,6 +1427,16 @@ var WORD_BANK = {
           "id": "w0032.a4",
           "text": "患病",
           "valid": false
+        },
+        {
+          "id": "w0032.a5",
+          "text": "祸患，灾祸",
+          "valid": true
+        },
+        {
+          "id": "w0032.a6",
+          "text": "担忧，忧虑",
+          "valid": true
         }
       ]
     },
@@ -1258,6 +1463,16 @@ var WORD_BANK = {
           "id": "w0033.a4",
           "text": "或者",
           "valid": false
+        },
+        {
+          "id": "w0033.a5",
+          "text": "有人，有的",
+          "valid": true
+        },
+        {
+          "id": "w0033.a6",
+          "text": "或许，也许",
+          "valid": true
         }
       ]
     },
@@ -1320,6 +1535,11 @@ var WORD_BANK = {
           "id": "w0035.a4",
           "text": "既然",
           "valid": false
+        },
+        {
+          "id": "w0035.a5",
+          "text": "不久，随后",
+          "valid": true
         }
       ]
     },
@@ -1365,7 +1585,12 @@ var WORD_BANK = {
         {
           "id": "w0036.a8",
           "text": "理解、懂得",
-          "valid": false
+          "valid": true
+        },
+        {
+          "id": "w0036.a9",
+          "text": "剖开，分割",
+          "valid": true
         }
       ]
     },
@@ -1402,6 +1627,16 @@ var WORD_BANK = {
           "id": "w0037.a6",
           "text": "忍受不了",
           "valid": false
+        },
+        {
+          "id": "w0037.a7",
+          "text": "经受，忍受",
+          "valid": true
+        },
+        {
+          "id": "w0037.a8",
+          "text": "胜任，担当",
+          "valid": true
         }
       ]
     },
@@ -1468,7 +1703,12 @@ var WORD_BANK = {
         {
           "id": "w0039.a4",
           "text": "不要",
-          "valid": false
+          "valid": true
+        },
+        {
+          "id": "w0039.a5",
+          "text": "没有谁，没有什么",
+          "valid": true
         }
       ]
     },
@@ -1494,7 +1734,7 @@ var WORD_BANK = {
         {
           "id": "w0040.a4",
           "text": "竟然",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0040.a5",
@@ -1531,6 +1771,16 @@ var WORD_BANK = {
           "id": "w0041.a4",
           "text": "认为……奇特",
           "valid": false
+        },
+        {
+          "id": "w0041.a5",
+          "text": "奇特，不寻常",
+          "valid": true
+        },
+        {
+          "id": "w0041.a6",
+          "text": "零数，余数",
+          "valid": true
         }
       ]
     },
@@ -1572,6 +1822,11 @@ var WORD_BANK = {
           "id": "w0042.a7",
           "text": "迁怒",
           "valid": false
+        },
+        {
+          "id": "w0042.a8",
+          "text": "迁移，搬迁",
+          "valid": true
         }
       ]
     },
@@ -1597,7 +1852,7 @@ var WORD_BANK = {
         {
           "id": "w0043.a4",
           "text": "请求",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0043.a5",
@@ -1629,6 +1884,16 @@ var WORD_BANK = {
           "id": "w0044.a4",
           "text": "到……去",
           "valid": false
+        },
+        {
+          "id": "w0044.a5",
+          "text": "往，到……去",
+          "valid": true
+        },
+        {
+          "id": "w0044.a6",
+          "text": "像，如同",
+          "valid": true
         }
       ]
     },
@@ -1655,6 +1920,11 @@ var WORD_BANK = {
           "id": "w0045.a4",
           "text": "涉猎",
           "valid": false
+        },
+        {
+          "id": "w0045.a5",
+          "text": "渡水，趟水",
+          "valid": true
         }
       ]
     },
@@ -1681,6 +1951,16 @@ var WORD_BANK = {
           "id": "w0046.a4",
           "text": "认为……对",
           "valid": false
+        },
+        {
+          "id": "w0046.a5",
+          "text": "这，这样",
+          "valid": true
+        },
+        {
+          "id": "w0046.a6",
+          "text": "正确，对",
+          "valid": true
         }
       ]
     },
@@ -1707,6 +1987,16 @@ var WORD_BANK = {
           "id": "w0047.a4",
           "text": "文书",
           "valid": false
+        },
+        {
+          "id": "w0047.a5",
+          "text": "书信",
+          "valid": true
+        },
+        {
+          "id": "w0047.a6",
+          "text": "书写，记载",
+          "valid": true
         }
       ]
     },
@@ -1733,6 +2023,16 @@ var WORD_BANK = {
           "id": "w0048.a4",
           "text": "计算",
           "valid": false
+        },
+        {
+          "id": "w0048.a5",
+          "text": "数目，数量",
+          "valid": true
+        },
+        {
+          "id": "w0048.a6",
+          "text": "屡次",
+          "valid": true
         }
       ]
     },
@@ -1774,6 +2074,11 @@ var WORD_BANK = {
           "id": "w0049.a7",
           "text": "大概",
           "valid": false
+        },
+        {
+          "id": "w0049.a8",
+          "text": "率领，带领",
+          "valid": true
         }
       ]
     },
@@ -1800,6 +2105,11 @@ var WORD_BANK = {
           "id": "w0050.a4",
           "text": "辅助",
           "valid": false
+        },
+        {
+          "id": "w0050.a5",
+          "text": "丞相，辅佐",
+          "valid": true
         }
       ]
     },
@@ -1815,7 +2125,7 @@ var WORD_BANK = {
         {
           "id": "w0051.a2",
           "text": "行走",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0051.a3",
@@ -1826,6 +2136,11 @@ var WORD_BANK = {
           "id": "w0051.a4",
           "text": "行列",
           "valid": false
+        },
+        {
+          "id": "w0051.a5",
+          "text": "品行，德行",
+          "valid": true
         }
       ]
     },
@@ -1908,6 +2223,11 @@ var WORD_BANK = {
           "id": "w0053.a6",
           "text": "贻害",
           "valid": false
+        },
+        {
+          "id": "w0053.a7",
+          "text": "留下，招致",
+          "valid": true
         }
       ]
     },
@@ -1928,7 +2248,7 @@ var WORD_BANK = {
         {
           "id": "w0054.a3",
           "text": "容易",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0054.a4",
@@ -1954,7 +2274,7 @@ var WORD_BANK = {
         {
           "id": "w0055.a3",
           "text": "士兵",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0055.a4",
@@ -1986,6 +2306,11 @@ var WORD_BANK = {
           "id": "w0056.a4",
           "text": "卑下",
           "valid": false
+        },
+        {
+          "id": "w0056.a5",
+          "text": "左边",
+          "valid": true
         }
       ]
     },
@@ -2011,7 +2336,7 @@ var WORD_BANK = {
         {
           "id": "w0057.a4",
           "text": "距离",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0057.a5",
@@ -2073,6 +2398,16 @@ var WORD_BANK = {
           "id": "w0058.a9",
           "text": "走开",
           "valid": false
+        },
+        {
+          "id": "w0058.a10",
+          "text": "跑，奔跑",
+          "valid": true
+        },
+        {
+          "id": "w0058.a11",
+          "text": "趋向，奔向",
+          "valid": true
         }
       ]
     },
@@ -2109,6 +2444,16 @@ var WORD_BANK = {
           "id": "w0059.a6",
           "text": "憎恨",
           "valid": false
+        },
+        {
+          "id": "w0059.a7",
+          "text": "遗憾",
+          "valid": true
+        },
+        {
+          "id": "w0059.a8",
+          "text": "怨恨，仇恨",
+          "valid": true
         }
       ]
     },
@@ -2135,6 +2480,11 @@ var WORD_BANK = {
           "id": "w0060.a4",
           "text": "尽头",
           "valid": false
+        },
+        {
+          "id": "w0060.a5",
+          "text": "穷尽，走完",
+          "valid": true
         }
       ]
     },
@@ -2160,7 +2510,12 @@ var WORD_BANK = {
         {
           "id": "w0061.a4",
           "text": "汤药",
-          "valid": false
+          "valid": true
+        },
+        {
+          "id": "w0061.a5",
+          "text": "热水",
+          "valid": true
         }
       ]
     },
@@ -2187,6 +2542,11 @@ var WORD_BANK = {
           "id": "w0062.a4",
           "text": "叹息",
           "valid": false
+        },
+        {
+          "id": "w0062.a5",
+          "text": "流泪，哭泣",
+          "valid": true
         }
       ]
     },
@@ -2213,6 +2573,16 @@ var WORD_BANK = {
           "id": "w0063.a4",
           "text": "劝阻",
           "valid": false
+        },
+        {
+          "id": "w0063.a5",
+          "text": "勉励，鼓励",
+          "valid": true
+        },
+        {
+          "id": "w0063.a6",
+          "text": "劝说",
+          "valid": true
         }
       ]
     },
@@ -2639,6 +3009,11 @@ var WORD_BANK = {
           "id": "w0079.a4",
           "text": "通「备」，防备",
           "valid": false
+        },
+        {
+          "id": "w0079.a5",
+          "text": "加倍，倍数",
+          "valid": true
         }
       ]
     },
@@ -2690,6 +3065,11 @@ var WORD_BANK = {
           "id": "w0080.a9",
           "text": "接纳",
           "valid": false
+        },
+        {
+          "id": "w0080.a10",
+          "text": "内部，里面",
+          "valid": true
         }
       ]
     },
@@ -2736,6 +3116,11 @@ var WORD_BANK = {
           "id": "w0081.a8",
           "text": "邀请",
           "valid": false
+        },
+        {
+          "id": "w0081.a9",
+          "text": "重要，险要",
+          "valid": true
         }
       ]
     },
@@ -2860,6 +3245,11 @@ var WORD_BANK = {
           "id": "w0085.a8",
           "text": "知识",
           "valid": false
+        },
+        {
+          "id": "w0085.a9",
+          "text": "主持，掌管",
+          "valid": true
         }
       ]
     },
@@ -3113,6 +3503,11 @@ var WORD_BANK = {
           "id": "w0093.a9",
           "text": "劝说",
           "valid": false
+        },
+        {
+          "id": "w0093.a10",
+          "text": "讲，诉说",
+          "valid": true
         }
       ]
     },
@@ -3241,7 +3636,7 @@ var WORD_BANK = {
         {
           "id": "w0097.a6",
           "text": "坐下",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0097.a7",
@@ -3257,6 +3652,11 @@ var WORD_BANK = {
           "id": "w0097.a9",
           "text": "坐等",
           "valid": false
+        },
+        {
+          "id": "w0097.a10",
+          "text": "因为，因……而犯罪",
+          "valid": true
         }
       ]
     },
@@ -3401,6 +3801,16 @@ var WORD_BANK = {
           "id": "w0101.a8",
           "text": "王者",
           "valid": false
+        },
+        {
+          "id": "w0101.a9",
+          "text": "君主，帝王",
+          "valid": true
+        },
+        {
+          "id": "w0101.a10",
+          "text": "称王，统治",
+          "valid": true
         }
       ]
     },
@@ -3427,6 +3837,11 @@ var WORD_BANK = {
           "id": "w0102.a4",
           "text": "一般动词「跟随」",
           "valid": false
+        },
+        {
+          "id": "w0102.a5",
+          "text": "听从，依从",
+          "valid": true
         }
       ]
     },
@@ -3577,6 +3992,16 @@ var WORD_BANK = {
           "id": "w0107.a4",
           "text": "一般动词「上朝」",
           "valid": false
+        },
+        {
+          "id": "w0107.a5",
+          "text": "早晨",
+          "valid": true
+        },
+        {
+          "id": "w0107.a6",
+          "text": "朝见，上朝",
+          "valid": true
         }
       ]
     },
@@ -3628,6 +4053,11 @@ var WORD_BANK = {
           "id": "w0108.a9",
           "text": "坚固",
           "valid": false
+        },
+        {
+          "id": "w0108.a10",
+          "text": "本来，原来",
+          "valid": true
         }
       ]
     },
@@ -3674,6 +4104,16 @@ var WORD_BANK = {
           "id": "w0109.a8",
           "text": "逃亡",
           "valid": false
+        },
+        {
+          "id": "w0109.a9",
+          "text": "逃跑",
+          "valid": true
+        },
+        {
+          "id": "w0109.a10",
+          "text": "灭亡",
+          "valid": true
         }
       ]
     },
@@ -3746,6 +4186,16 @@ var WORD_BANK = {
           "id": "w0111.a8",
           "text": "好好地",
           "valid": false
+        },
+        {
+          "id": "w0111.a9",
+          "text": "好，美好的",
+          "valid": true
+        },
+        {
+          "id": "w0111.a10",
+          "text": "擅长，善于",
+          "valid": true
         }
       ]
     },
@@ -3844,6 +4294,11 @@ var WORD_BANK = {
           "id": "w0114.a8",
           "text": "类",
           "valid": false
+        },
+        {
+          "id": "w0114.a9",
+          "text": "家族，宗族",
+          "valid": true
         }
       ]
     },
@@ -4108,6 +4563,16 @@ var WORD_BANK = {
           "id": "w0123.a7",
           "text": "安全",
           "valid": false
+        },
+        {
+          "id": "w0123.a8",
+          "text": "安稳，安定",
+          "valid": true
+        },
+        {
+          "id": "w0123.a9",
+          "text": "怎么，哪里",
+          "valid": true
         }
       ]
     },
@@ -4149,6 +4614,11 @@ var WORD_BANK = {
           "id": "w0124.a7",
           "text": "覆盖",
           "valid": false
+        },
+        {
+          "id": "w0124.a8",
+          "text": "表被动，被",
+          "valid": true
         }
       ]
     },
@@ -4195,6 +4665,16 @@ var WORD_BANK = {
           "id": "w0125.a8",
           "text": "真诚",
           "valid": false
+        },
+        {
+          "id": "w0125.a9",
+          "text": "诚心，真诚",
+          "valid": true
+        },
+        {
+          "id": "w0125.a10",
+          "text": "的确，确实",
+          "valid": true
         }
       ]
     },
@@ -4266,7 +4746,7 @@ var WORD_BANK = {
         {
           "id": "w0127.a4",
           "text": "危险",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0127.a5",
@@ -4287,6 +4767,11 @@ var WORD_BANK = {
           "id": "w0127.a8",
           "text": "几乎",
           "valid": false
+        },
+        {
+          "id": "w0127.a9",
+          "text": "大概，几乎",
+          "valid": true
         }
       ]
     },
@@ -4348,6 +4833,16 @@ var WORD_BANK = {
           "id": "w0128.a11",
           "text": "当作",
           "valid": false
+        },
+        {
+          "id": "w0128.a12",
+          "text": "面对，对着",
+          "valid": true
+        },
+        {
+          "id": "w0128.a13",
+          "text": "应当，必定",
+          "valid": true
         }
       ]
     },
@@ -4383,7 +4878,12 @@ var WORD_BANK = {
         {
           "id": "w0129.a6",
           "text": "假装",
-          "valid": false
+          "valid": true
+        },
+        {
+          "id": "w0129.a7",
+          "text": "借",
+          "valid": true
         }
       ]
     },
@@ -4414,7 +4914,7 @@ var WORD_BANK = {
         {
           "id": "w0130.a5",
           "text": "表被动",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0130.a6",
@@ -4466,6 +4966,11 @@ var WORD_BANK = {
           "id": "w0131.a6",
           "text": "克服",
           "valid": false
+        },
+        {
+          "id": "w0131.a7",
+          "text": "战胜，攻下",
+          "valid": true
         }
       ]
     },
@@ -4533,6 +5038,11 @@ var WORD_BANK = {
           "id": "w0133.a4",
           "text": "满、遍",
           "valid": false
+        },
+        {
+          "id": "w0133.a5",
+          "text": "满，遍及",
+          "valid": true
         }
       ]
     },
@@ -4574,6 +5084,16 @@ var WORD_BANK = {
           "id": "w0134.a7",
           "text": "承受",
           "valid": false
+        },
+        {
+          "id": "w0134.a8",
+          "text": "胜利，战胜",
+          "valid": true
+        },
+        {
+          "id": "w0134.a9",
+          "text": "优美的，美好的",
+          "valid": true
         }
       ]
     },
@@ -4600,6 +5120,11 @@ var WORD_BANK = {
           "id": "w0135.a4",
           "text": "知识",
           "valid": false
+        },
+        {
+          "id": "w0135.a5",
+          "text": "认识，知道",
+          "valid": true
         }
       ]
     },
@@ -4615,7 +5140,7 @@ var WORD_BANK = {
         {
           "id": "w0136.a2",
           "text": "派遣",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0136.a3",
@@ -4626,6 +5151,11 @@ var WORD_BANK = {
           "id": "w0136.a4",
           "text": "让",
           "valid": false
+        },
+        {
+          "id": "w0136.a5",
+          "text": "让，使得",
+          "valid": true
         }
       ]
     },
@@ -4652,6 +5182,11 @@ var WORD_BANK = {
           "id": "w0137.a4",
           "text": "适合",
           "valid": false
+        },
+        {
+          "id": "w0137.a5",
+          "text": "恰好，正巧",
+          "valid": true
         }
       ]
     },
@@ -4693,6 +5228,16 @@ var WORD_BANK = {
           "id": "w0138.a7",
           "text": "本来的",
           "valid": false
+        },
+        {
+          "id": "w0138.a8",
+          "text": "白色的",
+          "valid": true
+        },
+        {
+          "id": "w0138.a9",
+          "text": "一向，向来",
+          "valid": true
         }
       ]
     },
@@ -4719,6 +5264,11 @@ var WORD_BANK = {
           "id": "w0139.a4",
           "text": "衰弱",
           "valid": false
+        },
+        {
+          "id": "w0139.a5",
+          "text": "隐微，含蓄",
+          "valid": true
         }
       ]
     },
@@ -4734,7 +5284,7 @@ var WORD_BANK = {
         {
           "id": "w0140.a2",
           "text": "白白地",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0140.a3",
@@ -4745,6 +5295,11 @@ var WORD_BANK = {
           "id": "w0140.a4",
           "text": "门徒",
           "valid": false
+        },
+        {
+          "id": "w0140.a5",
+          "text": "只，仅仅",
+          "valid": true
         }
       ]
     },
@@ -4858,6 +5413,11 @@ var WORD_BANK = {
           "id": "w0143.a7",
           "text": "和、与",
           "valid": false
+        },
+        {
+          "id": "w0143.a8",
+          "text": "赶上，追上",
+          "valid": true
         }
       ]
     },
@@ -4904,6 +5464,11 @@ var WORD_BANK = {
           "id": "w0144.a8",
           "text": "退却",
           "valid": false
+        },
+        {
+          "id": "w0144.a9",
+          "text": "回头",
+          "valid": true
         }
       ]
     },
@@ -4945,6 +5510,16 @@ var WORD_BANK = {
           "id": "w0145.a7",
           "text": "空隙",
           "valid": false
+        },
+        {
+          "id": "w0145.a8",
+          "text": "中间，当中",
+          "valid": true
+        },
+        {
+          "id": "w0145.a9",
+          "text": "暗中，悄悄地",
+          "valid": true
         }
       ]
     },
@@ -4971,6 +5546,11 @@ var WORD_BANK = {
           "id": "w0146.a4",
           "text": "罪恶",
           "valid": false
+        },
+        {
+          "id": "w0146.a5",
+          "text": "讨厌，憎恶",
+          "valid": true
         }
       ]
     },
@@ -4997,6 +5577,16 @@ var WORD_BANK = {
           "id": "w0147.a4",
           "text": "质地、本质",
           "valid": false
+        },
+        {
+          "id": "w0147.a5",
+          "text": "人质，抵押",
+          "valid": true
+        },
+        {
+          "id": "w0147.a6",
+          "text": "朴实，质朴",
+          "valid": true
         }
       ]
     },
@@ -5048,6 +5638,16 @@ var WORD_BANK = {
           "id": "w0148.a9",
           "text": "偷盗者",
           "valid": false
+        },
+        {
+          "id": "w0148.a10",
+          "text": "强盗，盗贼",
+          "valid": true
+        },
+        {
+          "id": "w0148.a11",
+          "text": "祸害，危害",
+          "valid": true
         }
       ]
     },
@@ -5074,6 +5674,11 @@ var WORD_BANK = {
           "id": "w0149.a4",
           "text": "山的北面",
           "valid": false
+        },
+        {
+          "id": "w0149.a5",
+          "text": "表面上，假装",
+          "valid": true
         }
       ]
     },
@@ -5100,6 +5705,16 @@ var WORD_BANK = {
           "id": "w0150.a4",
           "text": "山的南面",
           "valid": false
+        },
+        {
+          "id": "w0150.a5",
+          "text": "山的北面，水的南面",
+          "valid": true
+        },
+        {
+          "id": "w0150.a6",
+          "text": "暗中，暗地里",
+          "valid": true
         }
       ]
     },
@@ -5561,6 +6176,16 @@ var WORD_BANK = {
           "id": "w0166.a4",
           "text": "盖子",
           "valid": false
+        },
+        {
+          "id": "w0166.a5",
+          "text": "大概，原来是",
+          "valid": true
+        },
+        {
+          "id": "w0166.a6",
+          "text": "车盖，伞盖",
+          "valid": true
         }
       ]
     },
@@ -5954,6 +6579,16 @@ var WORD_BANK = {
           "id": "w0179.a8",
           "text": "侥幸",
           "valid": false
+        },
+        {
+          "id": "w0179.a9",
+          "text": "幸好，幸而",
+          "valid": true
+        },
+        {
+          "id": "w0179.a10",
+          "text": "宠爱，宠幸",
+          "valid": true
         }
       ]
     },
@@ -6378,6 +7013,11 @@ var WORD_BANK = {
           "id": "w0193.a7",
           "text": "根本",
           "valid": false
+        },
+        {
+          "id": "w0193.a8",
+          "text": "草木的根，根本",
+          "valid": true
         }
       ]
     },
@@ -8106,7 +8746,7 @@ var WORD_BANK = {
         {
           "id": "w0257.a2",
           "text": "疾病",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0257.a3",
@@ -9144,6 +9784,16 @@ var WORD_BANK = {
           "id": "w0294.a4",
           "text": "期望",
           "valid": false
+        },
+        {
+          "id": "w0294.a5",
+          "text": "约定，约会",
+          "valid": true
+        },
+        {
+          "id": "w0294.a6",
+          "text": "期限，时间",
+          "valid": true
         }
       ]
     },
@@ -9170,6 +9820,11 @@ var WORD_BANK = {
           "id": "w0295.a4",
           "text": "熟悉",
           "valid": false
+        },
+        {
+          "id": "w0295.a5",
+          "text": "详尽地知道",
+          "valid": true
         }
       ]
     },
@@ -9185,7 +9840,7 @@ var WORD_BANK = {
         {
           "id": "w0296.a2",
           "text": "年轻",
-          "valid": false
+          "valid": true
         },
         {
           "id": "w0296.a3",
@@ -9196,6 +9851,11 @@ var WORD_BANK = {
           "id": "w0296.a4",
           "text": "多少",
           "valid": false
+        },
+        {
+          "id": "w0296.a5",
+          "text": "不多，少量",
+          "valid": true
         }
       ]
     },
@@ -9222,6 +9882,16 @@ var WORD_BANK = {
           "id": "w0297.a4",
           "text": "属于",
           "valid": false
+        },
+        {
+          "id": "w0297.a5",
+          "text": "类，等辈",
+          "valid": true
+        },
+        {
+          "id": "w0297.a6",
+          "text": "通“嘱”，嘱托",
+          "valid": true
         }
       ]
     },
@@ -9253,6 +9923,16 @@ var WORD_BANK = {
           "id": "w0298.a5",
           "text": "声望",
           "valid": false
+        },
+        {
+          "id": "w0298.a6",
+          "text": "远看，眺望",
+          "valid": true
+        },
+        {
+          "id": "w0298.a7",
+          "text": "名望，声望",
+          "valid": true
         }
       ]
     },
@@ -9279,6 +9959,16 @@ var WORD_BANK = {
           "id": "w0299.a4",
           "text": "左右（约数）",
           "valid": false
+        },
+        {
+          "id": "w0299.a5",
+          "text": "答应，允许",
+          "valid": true
+        },
+        {
+          "id": "w0299.a6",
+          "text": "表约数，左右",
+          "valid": true
         }
       ]
     },
@@ -9305,6 +9995,11 @@ var WORD_BANK = {
           "id": "w0300.a4",
           "text": "适宜",
           "valid": false
+        },
+        {
+          "id": "w0300.a5",
+          "text": "合适，适宜",
+          "valid": true
         }
       ]
     },
@@ -9330,7 +10025,7 @@ var WORD_BANK = {
         {
           "id": "w0301.a4",
           "text": "右边",
-          "valid": false
+          "valid": true
         }
       ]
     },
@@ -9357,6 +10052,11 @@ var WORD_BANK = {
           "id": "w0302.a4",
           "text": "制造",
           "valid": false
+        },
+        {
+          "id": "w0302.a5",
+          "text": "制作，建造",
+          "valid": true
         }
       ]
     },
@@ -9383,6 +10083,16 @@ var WORD_BANK = {
           "id": "w0303.a4",
           "text": "治理",
           "valid": false
+        },
+        {
+          "id": "w0303.a5",
+          "text": "治理，管理",
+          "valid": true
+        },
+        {
+          "id": "w0303.a6",
+          "text": "医治",
+          "valid": true
         }
       ]
     },
@@ -9409,6 +10119,16 @@ var WORD_BANK = {
           "id": "w0304.a4",
           "text": "诸位",
           "valid": false
+        },
+        {
+          "id": "w0304.a5",
+          "text": "众多，各",
+          "valid": true
+        },
+        {
+          "id": "w0304.a6",
+          "text": "相当于“之于”",
+          "valid": true
         }
       ]
     },
@@ -10568,6 +11288,16 @@ var WORD_BANK = {
           "id": "w0348.a4",
           "text": "怜悯",
           "valid": false
+        },
+        {
+          "id": "w0348.a5",
+          "text": "怜爱，疼爱",
+          "valid": true
+        },
+        {
+          "id": "w0348.a6",
+          "text": "可怜，值得同情",
+          "valid": true
         }
       ]
     },

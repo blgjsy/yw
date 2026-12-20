@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>文言实词 · 江湖对决 — 高中课内文言文实词总复习</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://yw.gmhnb.com/styles.css">
 </head>
 <body>
 <div id="fit"><div id="stage">
@@ -12,10 +12,10 @@
 <section class="screen on" id="scr-home">
   <div class="stage-bg"></div><div class="stage-veil"></div><div class="grain"></div>
   <div class="home-meta">
-    <span class="home-meta-text">by Gemr , v1.0 2026-12-18 21:39</span>
-    <a class="gh-link" href="https://github.com/blgjsy/yw" target="_blank" rel="noopener noreferrer" title="GitHub · blgjsy/yw" aria-label="GitHub">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    </a>
+    <span class="home-meta-text">by Gemr , v1.0 2026-12-20 16:43</span>
+    <button class="about-btn" id="btnAbout" title="关于" aria-label="关于">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.3a5.7 5.7 0 110 11.4A5.7 5.7 0 018 2.3zm0 2.1a.95.95 0 110 1.9.95.95 0 010-1.9zM7.1 6.9h1.8v5.3H7.1V6.9z"/></svg>
+    </button>
   </div>
   <div class="top-tools">
     <button class="iconbtn" id="btnMuteHome" title="音乐开关">♪</button>
@@ -43,7 +43,7 @@
         <span class="mb-tag">T E X T · 按 篇 目 练</span>
         <div class="mb-title">篇 目 专 练</div>
         <div class="mb-desc">依部编版教材分册，自选一篇课文。<br>只出该篇实词题，可单人修习，也可同篇抢答。</div>
-        <div class="mb-foot"><span>五册 · 二十八篇 · 自主择篇</span><span class="mb-arrow">→</span></div>
+        <div class="mb-foot"><span>五册 · 98 篇 · 自主择篇</span><span class="mb-arrow">→</span></div>
       </button>
     </div>
     <div class="home-mini">
@@ -53,9 +53,9 @@
     </div>
   </div>
   <div class="home-foot">
-    <span><b>505</b> 道辨析题</span><span>·</span>
+    <span><b>704</b> 道辨析题</span><span>·</span>
     <span><b>120</b> 个高考重点实词全覆盖</span><span>·</span>
-    <span><b>50</b> 篇课文 · 部编版五册</span><span>·</span>
+    <span><b>98</b> 篇课文 · 五册 + 经典拓展</span><span>·</span>
     <span><b>5</b> 关剧情</span><span>·</span>
     <span id="homeRec">已练 0 题</span><span>·</span>
     <span id="homeProgress">已解锁剧情：序章</span>
@@ -192,6 +192,14 @@
       <span class="qsrc" id="qSrc"></span>
       <span class="qword" id="qWord"></span>
       <div class="qtimer" id="qTimer"><span id="qTimerTxt">22s</span><div class="tbar"><i id="qTimerBar"></i></div></div>
+      <div class="qhead-ctrl">
+        <label class="autonext-switch" title="答完后自动进入下一题">
+          <input type="checkbox" id="chkAutoNext" checked>
+          <span class="switch-track"><i></i></span>
+          <span class="switch-label">自动下一题</span>
+        </label>
+        <button class="btn mini" id="btnPrevAnalysis" disabled>上一题解析</button>
+      </div>
     </div>
     <div class="qbody">
       <div class="qans-ghost left" id="qAnsGhostL"></div>
@@ -206,6 +214,7 @@
     <div class="answer-note" id="answerNote"></div>
     <div class="qfoot">
       <button class="btn" id="btnHint">提示词</button>
+      <button class="btn primary" id="btnNext" style="display:none">下一题 →</button>
       <button class="btn" id="btnTimer">计时：开</button>
       <button class="btn ghost" id="btnQuit">退出</button>
     </div>
@@ -276,10 +285,43 @@
     <button class="btn primary" id="spNext">继 续 →</button>
   </div>
 </div>
+<div class="about-pop" id="aboutPop">
+  <div class="ab-card">
+    <div class="ab-head">
+      <div>
+        <div class="ab-kicker">A B O U T</div>
+        <div class="ab-title">关于本项目</div>
+      </div>
+      <button class="ap-close" id="aboutClose" aria-label="关闭">×</button>
+    </div>
+    <div class="ab-body">
+      <div class="ab-row"><span>作 者</span><a href="https://github.com/kaligemr" target="_blank" rel="noopener noreferrer">Gemr</a></div>
+      <div class="ab-row"><span>组 织</span><a href="https://github.com/blgjsy" target="_blank" rel="noopener noreferrer">blgjsy</a></div>
+      <div class="ab-row"><span>GitHub</span><a href="https://github.com/blgjsy/yw" target="_blank" rel="noopener noreferrer">blgjsy/yw</a></div>
+      <div class="ab-row"><span>Gitee</span><a href="https://gitee.com/kaligemr/yw" target="_blank" rel="noopener noreferrer">kaligemr/yw</a></div>
+      <div class="ab-row"><span>版 本</span><b>v1.0</b></div>
+      <div class="ab-row"><span>更新时间</span><b>2026-12-20 16:43</b></div>
+      <div class="ab-foot">由 DeepSeek 提供支持</div>
+    </div>
+  </div>
+</div>
+
+<div class="analysis-pop" id="analysisPop">
+  <div class="ap-card">
+    <div class="ap-head">
+      <div>
+        <div class="ap-kicker">上 一 题 解 析</div>
+        <div class="ap-title" id="apTitle"></div>
+      </div>
+      <button class="ap-close" id="apClose" aria-label="关闭">×</button>
+    </div>
+    <div class="ap-body" id="apBody"></div>
+  </div>
+</div>
 
 </div></div>
-<script src="words.js"></script>
-<script src="questions.js"></script>
-<script src="app.js"></script>
+<script src="https://yw.gmhnb.com/words.js"></script>
+<script src="https://yw.gmhnb.com/questions.js"></script>
+<script src="https://yw.gmhnb.com/app.js"></script>
 </body>
 </html>
